@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza "I" Tautira — Menu & Commande</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #140c08;
+      --bg-card: #21140d;
+      --bg-card-hover: #2b1a11;
+      --accent-gold: #f5a623;
+      --accent-ember: #e85d24;
+      --accent-leaf: #2e7d32;
+      --text-cream: #fdf6ec;
+      --text-muted: #c8b6a6;
+      --border-warm: rgba(245, 166, 35, 0.22);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(232, 93, 36, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(245, 166, 35, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(46, 125, 50, 0.14), transparent 50%);
+      color: var(--text-cream);
+      line-height: 1.5;
+      padding-bottom: 100px;
+    }
+
+    /* En-tête Hero */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 36px 20px 28px;
+      background: linear-gradient(180deg, rgba(33, 20, 13, 0.95) 0%, rgba(20, 12, 8, 0.85) 100%);
+      border-bottom: 1px solid var(--border-warm);
+      overflow: hidden;
+    }
+
+    .badge-tautira {
+      display: inline-block;
+      background: rgba(245, 166, 35, 0.15);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff5e4 20%, #f5a623 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .slogan {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      color: var(--accent-ember);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .infos-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto 18px;
+    }
+
+    .info-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text-cream);
+    }
+
+    .info-pill strong {
+      color: var(--accent-gold);
+    }
+
+    .cta-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-ember), #c94612);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(232, 93, 36, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .cta-call:active {
+      transform: scale(0.97);
+    }
+
+    /* Bandeau Promos & Fidélité */
+    .promos-strip {
+      max-width: 960px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .promo-card {
+      background: linear-gradient(135deg, rgba(245, 166, 35, 0.12), rgba(232, 93, 36, 0.08));
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .promo-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Conteneur Principal */
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Pizza du mois mise en avant */
+    .featured-box {
+      background: linear-gradient(135deg, #2d180e 0%, #1d110a 100%);
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .featured-tag {
+      position: absolute;
+      top: -12px;
+      left: 18px;
+      background: var(--accent-gold);
+      color: #140c08;
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .featured-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .featured-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: var(--accent-gold);
+    }
+
+    /* Recherche et Filtres */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(20, 12, 8, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      color: var(--text-cream);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-gold);
+      color: #140c08;
+      border-color: var(--accent-gold);
+    }
+
+    /* Grille Menu */
+    .category-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: var(--accent-gold);
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-warm);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .pizza-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .pizza-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-warm);
+    }
+
+    .pizza-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .pizza-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .pizza-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-tomate { background: rgba(232, 93, 36, 0.2); color: #ff8a5c; }
+    .badge-creme { background: rgba(245, 166, 35, 0.2); color: #ffd180; }
+    .badge-speciale { background: rgba(46, 125, 50, 0.25); color: #81c784; }
+
+    .pizza-price {
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .pizza-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-add {
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-add:active {
+      background: var(--accent-gold);
+      color: #140c08;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0 6px;
+    }
+
+    /* Barre Panier Flottante */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 600px;
+      background: linear-gradient(135deg, var(--accent-gold), #e08e0b);
+      color: #140c08;
+      padding: 14px 20px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      z-index: 50;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cart-bar.hidden {
+      transform: translate(-50%, 130%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Modale Panier */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #1e120b;
+      border-top: 2px solid var(--accent-gold);
+      border-radius: 22px 22px 0 0;
+      width: 100%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px 20px 32px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--accent-gold);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin: 18px 0;
+    }
+
+    .gift-alert {
+      background: rgba(46, 125, 50, 0.25);
+      border: 1px solid #66bb6a;
+      color: #a5d6a7;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .order-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-sms, .btn-call-modal {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-sms {
+      background: var(--accent-gold);
+      color: #140c08;
+    }
+
+    .btn-call-modal {
+      background: var(--accent-ember);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-tautira">🌴 Tautira • Tahiti • Taille unique 33 cm</div>
+    <h1>PIZZA “I” TAUTIRA</h1>
+    <p class="slogan">« Avec Pizza "I" Tautira, c’est carrément chargé ! »</p>
+
+    <div class="infos-bar">
+      <div class="info-pill">🕒 <strong>Mar – Dim :</strong> 17h30 à 21h00</div>
+      <div class="info-pill">🚫 <strong>Fermé :</strong> Lundi</div>
+      <div class="info-pill">🥡 À emporter</div>
+    </div>
+
+    <a href="tel:+68989508527" class="cta-call">📞 Commander : 89 508.527</a>
+  </header>
+
+  <section class="promos-strip">
+    <div class="promo-card">
+      <span class="promo-icon">🍹</span>
+      <div><strong>Dès 4 000 F CFP</strong> de commande<br>1 jus maison offert !</div>
+    </div>
+    <div class="promo-card">
+      <span class="promo-icon">🎟️</span>
+      <div><strong>Carte fidélité (10 coupons)</strong><br>1 Margherita ou 1 Pizza “I” Tautira offerte !</div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Pizza du mois -->
+    <div class="featured-box">
+      <span class="featured-tag">🔥 Pizza du mois</span>
+      <div class="featured-content">
+        <div>
+          <div class="featured-title">GigaDonDon — 1 600 F CFP</div>
+          <p class="pizza-desc" style="margin-bottom: 0;">Sauce tomate, lardons, œuf, mozzarella, crème fraîche.</p>
+        </div>
+        <div id="action-gigadondon"></div>
+      </div>
+    </div>
+
+    <!-- Recherche & Filtres -->
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Rechercher une pizza ou un ingrédient (ex: chèvre, lardons, saumon...)">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="all">Tout le menu</button>
+        <button class="tab-btn" data-cat="tomate">🍅 Base Tomate</button>
+        <button class="tab-btn" data-cat="creme">🥛 Base Crème</button>
+        <button class="tab-btn" data-cat="speciale">⭐ Spéciales</button>
+        <button class="tab-btn" data-cat="dessert">🍫 Dessert</button>
+        <button class="tab-btn" data-cat="boisson">🥤 Boissons</button>
+      </div>
+    </div>
+
+    <!-- Conteneur dynamique du menu -->
+    <div id="menuContainer"></div>
+  </main>
+
+  <footer>
+    <p><strong>PIZZA “I” TAUTIRA</strong> — Lotissement Maire Nui, Tautira</p>
+    <p style="margin-top: 6px;">Commandes par téléphone au <strong>89 508.527</strong> • Taille unique 33 cm</p>
+  </footer>
+
+  <!-- Barre panier flottante -->
+  <div id="cartBar" class="cart-bar hidden" onclick="openCart()">
+    <span id="cartCount">0 article</span>
+    <span>Voir ma commande • <span id="cartTotalBar">0 F</span></span>
+  </div>
+
+  <!-- Modale récapitulatif commande -->
+  <div id="cartModal" class="modal-overlay" onclick="closeCartOutside(event)">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>🍕 Ma sélection</h2>
+        <button class="close-btn" onclick="closeCart()">✕</button>
+      </div>
+      <div id="cartItemsList"></div>
+      <div id="giftMessage" class="gift-alert" style="display: none;">
+        🎉 <strong>Super !</strong> Votre commande atteint 4 000 F CFP : <strong>1 jus maison offert</strong> !
+      </div>
+      <div class="cart-total">
+        <span>Total estimé</span>
+        <span id="cartTotalModal">0 F CFP</span>
+      </div>
+      <div class="order-actions">
+        <a id="smsOrderBtn" href="#" class="btn-sms">💬 Envoyer par SMS</a>
+        <a href="tel:+68989508527" class="btn-call-modal">📞 Appeler (89 508.527)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MENU_ITEMS = [
+      // Pizza du mois
+      { id: 'gigadondon', name: 'GigaDonDon', category: 'tomate', price: 1600, desc: 'Sauce tomate, lardons, œuf, mozzarella, crème fraîche.', featured: true },
+
+      // Base Tomate
+      { id: 'margherita', name: 'Margherita', category: 'tomate', price: 1000, desc: 'Sauce tomate, mozzarella, olives.' },
+      { id: 'roma', name: 'Roma', category: 'tomate', price: 1200, desc: 'Sauce tomate, jambon, mozzarella, olives.' },
+      { id: 'pepperoni', name: 'Pepperoni', category: 'tomate', price: 1400, desc: 'Sauce tomate, pepperoni, mozzarella, olives.' },
+      { id: 'royale', name: 'Royale', category: 'tomate', price: 1400, desc: 'Sauce tomate, jambon, champignons, olives, mozzarella.' },
+      { id: 'super-royale', name: 'Super Royale', category: 'tomate', price: 1500, desc: 'Sauce tomate, jambon, œuf, olives, mozzarella.' },
+      { id: 'vegetarienne', name: 'Végétarienne', category: 'tomate', price: 1600, desc: 'Sauce tomate, champignons, poivrons, pommes de terre, tomates fraîches, oignons, mozzarella.' },
+      { id: 'hachis', name: 'Hachis', category: 'tomate', price: 1600, desc: 'Sauce tomate, viande hachée, œuf, mozzarella, crème fraîche.' },
+      { id: 'napolitaine', name: 'Napolitaine', category: 'tomate', price: 1600, desc: 'Sauce tomate, anchois, olives, mozzarella.' },
+      { id: 'sicilienne', name: 'Sicilienne', category: 'tomate', price: 1700, desc: 'Sauce tomate, jambon, anchois, olives, mozzarella.' },
+      { id: 'ariihau', name: 'La Ariihau', category: 'tomate', price: 1800, desc: 'Sauce tomate, lardons, pommes de terre, oignons, tomates fraîches, œuf, crème fraîche, mozzarella.' },
+      { id: 'cannibale', name: 'Cannibale', category: 'tomate', price: 1800, desc: 'Sauce tomate, viande hachée, merguez, bacon, olives, mozzarella.' },
+      { id: 'big-burger', name: 'La Big Burger', category: 'tomate', price: 2000, desc: 'Sauce tomate, viande hachée, oignons, cheddar, bacon, olives, œuf, sauce burger.' },
+
+      // Base Crème
+      { id: 'pizza-i-tautira', name: 'La Pizza “I” Tautira', category: 'creme', price: 1300, desc: 'Base crème, jambon, mozzarella, œuf.' },
+      { id: 'bacon', name: 'La Bacon', category: 'creme', price: 1400, desc: 'Base crème, bacon, mozzarella, œuf.' },
+      { id: 'alsacienne', name: 'Alsacienne', category: 'creme', price: 1500, desc: 'Base crème, lardons, mozzarella, oignons, olives.' },
+      { id: 'biquette', name: 'Biquette Mielleuse', category: 'creme', price: 1600, desc: 'Base crème, lardons, chèvre, miel, mozzarella, olives.' },
+      { id: 'trois-fromages', name: 'Trois Fromages', category: 'creme', price: 1600, desc: 'Base crème, chèvre, roquefort, champignons, mozzarella, olives.' },
+      { id: 'megah', name: 'Mégah', category: 'creme', price: 1700, desc: 'Base crème, hachis, frites, roquefort, mozzarella, olives.' },
+      { id: 'saumon', name: 'Saumon', category: 'creme', price: 1700, desc: 'Base crème, saumon, mozzarella, tomates fraîches, olives.' },
+      { id: 'tartiflette', name: 'Tartiflette', category: 'creme', price: 1800, desc: 'Base crème, lardons, pommes de terre, reblochon, mozzarella, oignons.' },
+      { id: 'raclette', name: 'Raclette', category: 'creme', price: 1800, desc: 'Base crème, jambon cru, pommes de terre, raclette, mozzarella.' },
+      { id: 'fermiere', name: 'Fermière', category: 'creme', price: 1800, desc: 'Base crème, mozzarella, chèvre, roquefort, viande hachée, œuf, poivrons.' },
+      { id: 'big-papa', name: 'Big Papa', category: 'creme', price: 1900, desc: 'Base crème, pepperoni, pommes de terre, bacon, oignons, œuf, mozzarella.' },
+      { id: 'big-mama', name: 'Big Mama', category: 'creme', price: 1900, desc: 'Base crème, viande hachée, pommes de terre, champignons, œuf, mozzarella, oignons.' },
+
+      // Spéciales
+      { id: 'calzone', name: 'Calzone', category: 'speciale', price: 1500, desc: 'Sauce tomate, jambon, champignons, crème fraîche, mozzarella.' },
+      { id: 'pizza-i', name: 'Pizza “I”', category: 'speciale', price: 1800, desc: 'Sauce tomate, chèvre, roquefort, lardons, mozzarella, crème fraîche, tomates.' },
+
+      // Dessert
+      { id: 'douceur', name: 'Douceur', category: 'dessert', price: 1300, desc: 'Nutella, banane, crème fraîche.' },
+
+      // Boissons
+      { id: 'soda', name: 'Soda canette', category: 'boisson', price: 250, desc: 'Canette fraîche au choix.' },
+      { id: 'jus-1l', name: 'Jus 1L', category: 'boisson', price: 300, desc: 'Bouteille de jus frais 1 litre.' }
+    ];
+
+    const CATEGORIES = [
+      { key: 'tomate', label: '🍅 Pizzas Base Tomate' },
+      { key: 'creme', label: '🥛 Pizzas Base Crème' },
+      { key: 'speciale', label: '⭐ Pizzas Spéciales' },
+      { key: 'dessert', label: '🍫 Pizza Dessert' },
+      { key: 'boisson', label: '🥤 Boissons' }
+    ];
+
+    let cart = {};
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function formatPrice(val) {
+      return val.toLocaleString('fr-FR') + ' F';
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderAll();
+    }
+
+    function removeFromCart(id) {
+      if (!cart[id]) return;
+      cart[id]--;
+      if (cart[id] <= 0) delete cart[id];
+      renderAll();
+    }
+
+    function renderActionButton(id) {
+      const qty = cart[id] || 0;
+      if (qty === 0) {
+        return `<button class="btn-add" onclick="addToCart('${id}')">+ Ajouter</button>`;
+      }
+      return `
+        <div class="qty-control">
+          <button class="qty-btn" onclick="removeFromCart('${id}')">−</button>
+          <span class="qty-val">${qty}</span>
+          <button class="qty-btn" onclick="addToCart('${id}')">+</button>
+        </div>
+      `;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      container.innerHTML = '';
+
+      // Bouton Pizza du mois
+      document.getElementById('action-gigadondon').innerHTML = renderActionButton('gigadondon');
+
+      const q = searchQuery.toLowerCase().trim();
+
+      CATEGORIES.forEach(cat => {
+        if (activeCategory !== 'all' && activeCategory !== cat.key) return;
+
+        const items = MENU_ITEMS.filter(item => {
+          if (item.featured) return false;
+          if (item.category !== cat.key) return false;
+          if (!q) return true;
+          return item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        });
+
+        if (items.length === 0) return;
+
+        const section = document.createElement('section');
+        section.innerHTML = `<h2 class="category-title">${cat.label}</h2>`;
+
+        const grid = document.createElement('div');
+        grid.className = 'menu-grid';
+
+        items.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'pizza-card';
+          card.innerHTML = `
+            <div>
+              <div class="pizza-header">
+                <div class="pizza-name">${item.name}</div>
+                <div class="pizza-price">${formatPrice(item.price)}</div>
+              </div>
+              <p class="pizza-desc">${item.desc}</p>
+            </div>
+            <div class="card-actions">
+              ${renderActionButton(item.id)}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+    }
+
+    function updateCartUI() {
+      const bar = document.getElementById('cartBar');
+      const itemsList = document.getElementById('cartItemsList');
+      let totalQty = 0;
+      let totalPrice = 0;
+      let smsLines = ['Ia ora na Pizza I Tautira ! Voici ma commande :'];
+
+      itemsList.innerHTML = '';
+
+      Object.keys(cart).forEach(id => {
+        const item = MENU_ITEMS.find(p => p.id === id);
+        if (!item) return;
+        const qty = cart[id];
+        const sub = item.price * qty;
+        totalQty += qty;
+        totalPrice += sub;
+        smsLines.push(`- ${qty}x ${item.name} (${formatPrice(sub)})`);
+
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div>
+            <strong>${item.name}</strong><br>
+            <small style="color: var(--text-muted)">${formatPrice(item.price)} / unité</small>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span>${formatPrice(sub)}</span>
+            ${renderActionButton(id)}
+          </div>
+        `;
+        itemsList.appendChild(row);
+      });
+
+      if (totalQty === 0) {
+        bar.classList.add('hidden');
+        closeCart();
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      document.getElementById('cartCount').textContent = `${totalQty} article${totalQty > 1 ? 's' : ''}`;
+      document.getElementById('cartTotalBar').textContent = formatPrice(totalPrice);
+      document.getElementById('cartTotalModal').textContent = totalPrice.toLocaleString('fr-FR') + ' F CFP';
+
+      const giftAlert = document.getElementById('giftMessage');
+      if (totalPrice >= 4000) {
+        giftAlert.style.display = 'block';
+        smsLines.push('(+ 1 jus maison offert dès 4 000 F)');
+      } else {
+        giftAlert.style.display = 'none';
+      }
+
+      smsLines.push(`Total : ${totalPrice.toLocaleString('fr-FR')} F CFP`);
+      const smsBody = encodeURIComponent(smsLines.join('\n'));
+      document.getElementById('smsOrderBtn').href = `sms:+68989508527?body=${smsBody}`;
+    }
+
+    function renderAll() {
+      renderMenu();
+      updateCartUI();
+    }
+
+    function openCart() {
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').classList.remove('open');
+    }
+
+    function closeCartOutside(e) {
+      if (e.target.id === 'cartModal') closeCart();
+    }
+
+    // Événements onglets & recherche
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
